@@ -220,6 +220,30 @@ nav button{position:relative}
 .hist li i{width:9px;height:9px;border-radius:50%;background:var(--sc);flex:none;display:inline-block}
 .hist li span{color:var(--mu);white-space:nowrap}
 input[type=date]{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;font:inherit;min-height:44px;width:100%}
+.thead{cursor:pointer}
+.tside{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.tacts{display:flex;gap:2px}
+.tacts button{width:36px;min-height:36px;padding:0;border:0;background:none;color:var(--mu)}
+.tacts button:hover{color:var(--ac);background:var(--acs)}
+.tacts svg,.prow .ren svg{width:18px;height:18px}
+.twho{font-size:.82rem;color:var(--ac);font-weight:600;display:block;margin-top:3px}
+.tnote{font-size:.8rem;color:var(--mu);display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select.ssel{border:2px solid var(--sc);color:var(--sc);font-weight:700;margin:12px 0 2px}
+select.ssel option{color:var(--tx);background:var(--card);font-weight:400}
+:root:not([data-theme=light]) select.ssel{color:color-mix(in srgb,var(--sc) 55%,#fff)}
+.who .chips{margin-bottom:8px}
+.who .chip.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.who .row{margin-bottom:0}
+.tkst .tot{font-weight:700;margin-bottom:10px}
+.prow{display:block;width:100%;text-align:start;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--card);cursor:pointer}
+.prow.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--acs)}
+.prow .ph{display:flex;align-items:center;gap:8px}
+.prow .ph b{flex:1;min-width:0;word-break:break-word}
+.prow .pc{font-size:1.15rem;font-weight:800}
+.prow .ren{width:34px;min-height:34px;padding:0;border:0;background:none;color:var(--mu)}
+.pbar{height:9px;border-radius:9px;background:var(--card2);overflow:hidden;margin:7px 0 5px}
+.pbar i{display:block;height:100%;border-radius:9px;background:var(--pc)}
+.prow .small{color:var(--mu)}
 
 #hCmd{color:var(--ac);background:var(--acs)}#hCmd.rec{background:var(--bad);color:#fff;animation:pulse 1.4s infinite}
 #toast{position:fixed;inset-inline:16px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--tx);color:var(--bg);padding:12px 16px;border-radius:12px;display:none;max-width:560px;margin:auto;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.2)}
@@ -551,14 +575,20 @@ button.round{border-radius:50%}
    <label class="field"><span data-t="tkDue"></span><input type="date" id="tkDue"></label>
    <label class="field"><span data-t="tkStatus"></span><select id="tkStatus"></select></label>
   </div>
+  <div class="field"><span data-t="tkWho"></span><div id="tkWho"></div></div>
   <label class="field"><span data-t="tkNotes"></span><textarea id="tkNotes" class="short" dir="auto"></textarea></label>
   <button id="tkAdd" class="main" data-i="plus"><span data-t="tkAddBtn"></span></button>
  </div>
+ <div class="card tkst">
+  <div class="row between"><h2 style="margin:0" data-t="tkSt"></h2><button id="tkStCopy" class="ghost" data-i="copy"><span data-t="tkStCopy"></span></button></div>
+  <div id="tkStats"></div>
+ </div>
  <div class="card">
   <div class="row between"><h2 style="margin:0" data-t="tkList"></h2><div class="seg" id="tkFilter"><button data-v="open" data-t="fOpen"></button><button data-v="closed" data-t="fClosed"></button><button data-v="all" data-t="fAll"></button></div></div>
-  <div id="tkCounts" class="chips mt"></div>
+  <label class="field mt"><span data-t="tkWhoF"></span><select id="tkWhoF"></select></label>
+  <div id="tkCounts" class="chips"></div>
   <div id="tkList"></div>
-  <div class="row mt"><button id="tkIcsAll" data-i="cal"><span data-t="tkIcsAll"></span></button></div>
+  <div class="row mt"><button id="tkCopyAll" data-i="copy"><span data-t="tkCopyAll"></span></button><button id="tkIcsAll" data-i="cal"><span data-t="tkIcsAll"></span></button></div>
  </div>
  <div class="card">
   <h2 data-t="tkNotif"></h2>
@@ -744,10 +774,10 @@ tkNew:'مهمة جديدة',tkTitlePh:'ماذا يجب أن تفعل؟',tkDictat
 tkNotif:'الإشعارات والتذكير',tkPermBtn:'تفعيل الإشعارات',tkOnL:'ملخص يومي بالمهام المعلقة والمتأخرة',tkDefDays:'مدة التسليم الافتراضية إن لم تحدد تاريخًا',tkHour:'وقت الملخص اليومي',tkTest:'تجربة إشعار',days:'أيام',day1:'يوم',
 tkNotifNote:'تصل الإشعارات على الكمبيوتر وأندرويد والتابلت. على آيفون وآيباد: أضف التطبيق إلى الشاشة الرئيسية أولًا ثم فعّل الإشعارات. لتذكير مضمون حتى والتطبيق مغلق، أضف المهام إلى تقويم الجهاز (تنبيه قبل الموعد بيوم، يوم الموعد، وبعد 1 و3 أيام من التأخير).',
 pGranted:'الإشعارات مفعّلة ✓',pDenied:'الإشعارات مرفوضة، فعّلها من إعدادات المتصفح.',pNo:'المتصفح لا يدعم الإشعارات هنا.',pIOS:'على آيفون: أضف التطبيق للشاشة الرئيسية أولًا.',pDefault:'غير مفعّلة بعد.',
-tkEmpty:'لا توجد مهام هنا.',tkUpd:'أضف تحديث اليوم',tkUpdPh:'ماذا تم اليوم؟',tkClosedOn:'سُلّمت ومُغلقة بتاريخ {d}',tkLocked:'هذه المهمة مُغلقة ولا يمكن تعديلها.',tkConfirmDeliv:'بعد «تم التسليم» تُغلق المهمة نهائيًا ولا يمكن تعديلها. متابعة؟',tkDelQ:'حذف المهمة؟',tkAdded:'تمت إضافة {n} مهمة.',tkNeedTitle:'اكتب عنوان المهمة.',
+tkEmpty:'لا توجد مهام هنا.',tkUpd:'أضف تحديث اليوم',tkUpdPh:'ماذا تم اليوم؟',tkClosedOn:'سُلّمت ومُغلقة بتاريخ {d}',tkLocked:'المهمة مُغلقة: لا يمكن تغيير الحالة أو الموعد أو المسؤول، ويمكنك تصحيح النص والملاحظات.',tkConfirmDeliv:'بعد «تم التسليم» تُغلق المهمة ولا يمكن تغيير حالتها بعد ذلك. متابعة؟',tkDelQ:'حذف المهمة؟',tkAdded:'تمت إضافة {n} مهمة.',tkNeedTitle:'اكتب عنوان المهمة.',
 dOver:'متأخرة {n} يوم',dToday:'موعدها اليوم',dTom:'موعدها غدًا',dLeft:'متبقي {n} أيام',stale:'بدون أي تحديث منذ {n} أيام',created:'أُنشئت',
 dgTitle:'المهام المعلقة',dgOpen:'لديك {n} مهام مفتوحة',dgOver:'{n} تجاوزت موعد التسليم',dgOver3:'{n} متأخرة أكثر من 3 أيام',dgToday:'{n} موعدها اليوم',dgStale:'{n} بدون تحديث منذ يومين أو أكثر',
-addTasks:'أضف المطلوب إلى المهام',addTask:'أضف كمهمة',testBody:'هكذا ستصلك تذكيرات المهام.',
+tkWho:'المسؤول عن المهمة',tkWhoPh:'اسم جديد (أو عدة أسماء بينها فاصلة)',tkWhoAdd:'إضافة',tkWhoNone:'بدون مسؤول',tkWhoAll:'كل المسؤولين',tkWhoF:'عرض مهام',tkTitleF:'نص المهمة (يمكنك تصحيحه)',tkEdited:'تعديل النص: {x}',tkCopy:'نسخ المهمة',tkEdit:'تعديل',tkCopyAll:'نسخ المهام المعروضة',tkSt:'نسبة الإنجاز لكل مسؤول',tkStTot:'عدد المهام {n} · المُغلقة منها {c} ({p}%)',tkStRow:'أغلق {c} من {n}',tkStOpen:'مفتوحة {n}',tkStDone:'تم التنفيذ ولم تُسلّم {n}',tkStOver:'متأخرة {n}',tkStOnTime:'سُلّمت في الموعد {n} من {c}',tkStEmpty:'عيّن مسؤولًا لكل مهمة لتظهر هنا نسبة ما أغلقه كل شخص.',tkStZero:'لا توجد مهام بهذا الاسم بعد',tkStCopy:'نسخ التقرير',tkStHint:'اضغط على أي اسم لعرض مهامه فقط في القائمة.',tkRename:'تعديل الاسم',tkRenameQ:'تعديل اسم «{n}» في كل المهام. اتركه فارغًا لحذف الاسم من القائمة ومن المهام:',tkStRep:'تقرير إنجاز المهام',addTasks:'أضف المطلوب إلى المهام',addTask:'أضف كمهمة',testBody:'هكذا ستصلك تذكيرات المهام.',
 login:'تسجيل الدخول',user:'اسم المستخدم',pass:'كلمة المرور',pass2:'تأكيد كلمة المرور',newPass:'كلمة المرور الجديدة',curPass:'كلمة المرور الحالية',forgot:'نسيت كلمة المرور؟',newAcc:'إنشاء حساب',haveAcc:'لديّ حساب بالفعل',create:'إنشاء الحساب',back:'رجوع',showPw:'إظهار كلمة المرور',
 resetInfo:'لو نسيت كلمة المرور، يوصلك رابط تأكيد على eng.a.asal@gmail.com وتختار كلمة مرور جديدة على طول.',privacy:'بياناتك مشفّرة ومحفوظة على هذا الجهاز فقط.',restoreBk:'نقل حساب من جهاز آخر',
 fgIntro:'اكتب اسم المستخدم، وهيوصلك رابط تأكيد على eng.a.asal@gmail.com. افتحه واضغط «تأكيد»، وبعدين اختار كلمة مرور جديدة.',fgSendMail:'ابعت رابط الاستعادة على الإيميل',fgSent:'تم إرسال الرابط على eng.a.asal@gmail.com',fgWaitTx:'افتح الإيميل من أي جهاز واضغط «تأكيد وتغيير كلمة المرور» ثم «تأكيد». خليك على الصفحة دي، هتكمل لوحدها أول ما تأكد.',fgResend:'إعادة إرسال الرابط',fgVerified:'✓ تم التأكيد من الإيميل. اختار كلمة المرور الجديدة:',fgSetIn:'حفظ كلمة المرور والدخول',fgNoSvc:'الاستعادة بالإيميل مش متاحة للحساب ده على الجهاز ده. استخدم الطريقة البديلة تحت.',fgAltT:'طريقة بديلة (مفتاح المدير)',fgAltIntro:'انسخ الرمز ده وافتحه في أداة admin-reset.html، والصق المفتاح اللي تطلعه هنا.',copy2:'نسخ الرمز',fgKey:'مفتاح الاستعادة',fgSet:'تعيين كلمة المرور',
@@ -777,10 +807,10 @@ tkNew:'New task',tkTitlePh:'What needs to be done?',tkDictate:'Dictate',tkDue:'D
 tkNotif:'Notifications and reminders',tkPermBtn:'Enable notifications',tkOnL:'Daily summary of pending and overdue tasks',tkDefDays:'Default delivery time when no date is set',tkHour:'Daily summary time',tkTest:'Test notification',days:'days',day1:'day',
 tkNotifNote:'Notifications work on computers, Android and tablets. On iPhone and iPad, add the app to the Home Screen first, then enable notifications. For reminders that arrive even when the app is closed, add tasks to the device calendar (alerts the day before, on the due day, and 1 and 3 days after it is overdue).',
 pGranted:'Notifications are on ✓',pDenied:'Notifications are blocked; allow them in browser settings.',pNo:'Notifications are not supported here.',pIOS:'On iPhone: add the app to the Home Screen first.',pDefault:'Not enabled yet.',
-tkEmpty:'No tasks here.',tkUpd:'Add today’s update',tkUpdPh:'What was done today?',tkClosedOn:'Delivered and closed on {d}',tkLocked:'This task is closed and cannot be edited.',tkConfirmDeliv:'After “Delivered” the task is closed for good and cannot be edited. Continue?',tkDelQ:'Delete this task?',tkAdded:'Added {n} task(s).',tkNeedTitle:'Enter a task title.',
+tkEmpty:'No tasks here.',tkUpd:'Add today’s update',tkUpdPh:'What was done today?',tkClosedOn:'Delivered and closed on {d}',tkLocked:'This task is closed: its status, due date and assignee are locked. You can still fix its text and notes.',tkConfirmDeliv:'After “Delivered” the task is closed and its status can no longer change. Continue?',tkDelQ:'Delete this task?',tkAdded:'Added {n} task(s).',tkNeedTitle:'Enter a task title.',
 dOver:'Overdue by {n} day(s)',dToday:'Due today',dTom:'Due tomorrow',dLeft:'{n} days left',stale:'No update for {n} days',created:'Created',
 dgTitle:'Pending tasks',dgOpen:'You have {n} open tasks',dgOver:'{n} past the due date',dgOver3:'{n} overdue by more than 3 days',dgToday:'{n} due today',dgStale:'{n} with no update for 2+ days',
-addTasks:'Add action items to Tasks',addTask:'Add as task',testBody:'This is how task reminders will reach you.',
+tkWho:'Assigned to',tkWhoPh:'New name (or several, separated by commas)',tkWhoAdd:'Add',tkWhoNone:'Unassigned',tkWhoAll:'Everyone',tkWhoF:'Show tasks of',tkTitleF:'Task text (you can correct it)',tkEdited:'Text edited: {x}',tkCopy:'Copy task',tkEdit:'Edit',tkCopyAll:'Copy listed tasks',tkSt:'Completion rate by assignee',tkStTot:'Total: {n} tasks · closed {c} ({p}%)',tkStRow:'Closed {c} of {n}',tkStOpen:'Open {n}',tkStDone:'Done, not delivered {n}',tkStOver:'Overdue {n}',tkStOnTime:'On time {n} of {c}',tkStEmpty:'Assign a person to each task to see what share of their tasks each one has closed.',tkStZero:'No tasks for this name yet',tkStCopy:'Copy report',tkStHint:'Tap a name to show only their tasks in the list.',tkRename:'Rename',tkRenameQ:'Rename “{n}” in all tasks. Leave empty to remove the name from the list and from tasks:',tkStRep:'Task completion report',addTasks:'Add action items to Tasks',addTask:'Add as task',testBody:'This is how task reminders will reach you.',
 login:'Sign in',user:'Username',pass:'Password',pass2:'Confirm password',newPass:'New password',curPass:'Current password',forgot:'Forgot password?',newAcc:'Create account',haveAcc:'I already have an account',create:'Create account',back:'Back',showPw:'Show password',
 resetInfo:'If you forget your password, a confirmation link goes to eng.a.asal@gmail.com and you choose a new one right away.',privacy:'Your data is encrypted and stored on this device only.',restoreBk:'Move an account from another device',
 fgIntro:'Enter your username and a confirmation link will be sent to eng.a.asal@gmail.com. Open it, tap Confirm, then choose a new password.',fgSendMail:'Email me a reset link',fgSent:'Link sent to eng.a.asal@gmail.com',fgWaitTx:'Open the email on any device, tap “Confirm and change password”, then Confirm. Stay on this page; it continues by itself once you confirm.',fgResend:'Resend link',fgVerified:'✓ Confirmed by email. Choose your new password:',fgSetIn:'Save password and sign in',fgNoSvc:'Email reset is not available for this account on this device. Use the other way below.',fgAltT:'Alternative (admin key)',fgAltIntro:'Copy this code into admin-reset.html and paste the key it gives you here.',copy2:'Copy code',fgKey:'Reset key',fgSet:'Set password',
@@ -917,7 +947,7 @@ let U=null,DK=null,DKraw=null,V=null;
 const freshProf=()=>({on:true,name:'',role:'',co:'',ind:'',about:'',phone:'',web:'',sig:'',tone:'auto',nIn:0,nOut:0,lang:{ar:0,en:0},g:{},c:{},s:{},w:{},dom:{},org:{},tp:{},ty:{},ppl:{},len:[0,0],fm:[0,0],snips:[]});
 const freshSet=()=>({engine:'auto',autoLock:10,wake:true,me:'ar-SA',trFrom:'en-US',trTo:'ar-SA',trSpeak:false,them:'en-US',cvAuto:true,cvSpeak:true,cvFlip:false,mtLang:'en-US',mtLiveTr:false,recAudio:!IOS,vg:'female',pitch:1,rate:1,vpin:{},tab:'tr',ntOn:true,ntHour:9,defDays:3,ai:freshAi(),aiCur:''});
 const freshAi=()=>({prov:'auto',pref:'',hkey:'',qkey:'',gkey:'',gmodel:'gemini-flash-latest',okey:'',obase:'https://api.openai.com/v1',omodel:'',name:'',pers:'friendly',dial:'auto',rlang:'auto',slang:'',mode:'ask',plang:'en-US',plevel:'mid',fix:true,look:'orb',orb:'sky',cap:true,av:freshAv()});
-const freshVault=()=>({v:2,prof:freshProf(),meetings:[],phrases:[],tasks:[],chats:[],set:freshSet()});
+const freshVault=()=>({v:2,prof:freshProf(),meetings:[],phrases:[],tasks:[],chats:[],people:[],set:freshSet()});
 function checkPw(p,p2){if(p.length<6)throw'eShort';if(p!==p2)throw'eMismatch'}
 async function createAccount(name,pw,vg){
  if(!S)throw'eCrypto';
@@ -1511,17 +1541,70 @@ const today=()=>ymd(Date.now());
 const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ymd(d)};
 const dDiff=(a,b)=>Math.round((Date.parse(b+'T12:00:00')-Date.parse(a+'T12:00:00'))/864e5);
 const fDate=s=>{try{return new Date(typeof s==='number'?s:s+'T12:00:00').toLocaleDateString(L==='ar'?'ar-EG':'en-GB',{weekday:'short',day:'numeric',month:'short'})}catch(e){return s}};
-let tkView='open',tkSt=null,tkOpen=new Set();
+let tkView='open',tkSt=null,tkOpen=new Set(),tkWho=null,tkNewWho=[],tkFocus=null;
+ICON.edit='<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>';
 SKEYS.forEach(k=>$('tkStatus').add(new Option('',k)));
-function addTask(title,o={}){const now=Date.now();const k={id:now.toString(36)+Math.random().toString(36).slice(2,6),title:title.trim(),notes:o.notes||'',due:o.due||addDays(today(),+V.set.defDays||3),status:o.status||'pend',created:now,updated:now,closed:0,src:o.src||'',hist:[{s:o.status||'pend',at:now}]};V.tasks.unshift(k);return k}
+function addTask(title,o={}){const now=Date.now();const k={id:now.toString(36)+Math.random().toString(36).slice(2,6),title:title.trim(),notes:o.notes||'',who:(o.who||[]).slice(),due:o.due||addDays(today(),+V.set.defDays||3),status:o.status||'pend',created:now,updated:now,closed:0,src:o.src||'',hist:[{s:o.status||'pend',at:now}]};V.tasks.unshift(k);return k}
 function tasksChanged(){save();renderTasks();pushSummary();notifTick(true)}
 $('tkAdd').onclick=()=>{const x=$('tkTitle').value.trim();if(!x){toast(t('tkNeedTitle'));$('tkTitle').focus();return}
- const k=addTask(x,{due:$('tkDue').value,status:$('tkStatus').value,notes:$('tkNotes').value.trim()});if(k.status==='deliv')k.closed=Date.now();
- $('tkTitle').value='';$('tkNotes').value='';$('tkDue').value=addDays(today(),+V.set.defDays||3);$('tkStatus').value='pend';tkView='open';tkSt=null;tasksChanged()};
+ const k=addTask(x,{due:$('tkDue').value,status:$('tkStatus').value,notes:$('tkNotes').value.trim(),who:tkNewWho});if(k.status==='deliv')k.closed=Date.now();
+ tkNewWho=[];$('tkTitle').value='';$('tkNotes').value='';$('tkDue').value=addDays(today(),+V.set.defDays||3);$('tkStatus').value='pend';tkView='open';tkSt=null;tasksChanged()};
 $('tkTitle').onkeydown=e=>{if(e.key==='Enter')$('tkAdd').click()};
 let tkDict=null;
 $('tkMic').onclick=async()=>{if(tkDict){tkDict.stop();return}if(!(await micReady()))return;tkDict=startRec(V.set.me,{final:x=>{$('tkTitle').value=($('tkTitle').value?$('tkTitle').value+' ':'')+x},interim:x=>{$('tkTitle').placeholder=x||t('listening')},end:()=>{tkDict=null;$('tkMic').classList.remove('rec');$('tkTitle').placeholder=t('tkTitlePh')}});if(tkDict)$('tkMic').classList.add('rec')};
 qa('#tkFilter button').forEach(b=>b.onclick=()=>{tkView=b.dataset.v;tkSt=null;renderTasks()});
+/* people: who each task is assigned to */
+const whoSep=()=>L==='ar'?'، ':', ';
+const cleanName=n=>String(n||'').trim().replace(/\s+/g,' ');
+function knownPeople(){const s=new Set((V.people||[]).filter(Boolean));V.tasks.forEach(k=>(k.who||[]).forEach(n=>n&&s.add(n)));return[...s].sort((a,b)=>a.localeCompare(b,L))}
+function addPeople(txt){V.people=V.people||[];const out=[];String(txt).split(/[,،;؛\n]+/).map(cleanName).filter(Boolean).forEach(n=>{if(!V.people.includes(n))V.people.push(n);out.push(n)});return out}
+function whoPicker(sel,onChange){
+ const w=mk('div','who'),ch=mk('div','chips');
+ const names=[...new Set(knownPeople().concat(sel))];
+ names.forEach(n=>{const b=mk('button','chip'+(sel.includes(n)?' on':''),n);b.type='button';b.dir='auto';b.setAttribute('aria-pressed',sel.includes(n));
+  b.onclick=()=>{const i=sel.indexOf(n);i>=0?sel.splice(i,1):sel.push(n);onChange(sel)};ch.append(b)});
+ if(names.length)w.append(ch);
+ const r=mk('div','row'),ip=mk('input');ip.type='text';ip.dir='auto';ip.placeholder=t('tkWhoPh');
+ const ab=mk('button',null,t('tkWhoAdd'));ab.type='button';ab.onclick=()=>{const add=addPeople(ip.value);if(!add.length){ip.focus();return}add.forEach(n=>{if(!sel.includes(n))sel.push(n)});ip.value='';save();onChange(sel)};
+ ip.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ab.click()}};r.append(ip,ab);w.append(r);return w}
+function drawNewWho(){const h=$('tkWho');if(!h)return;const ae=document.activeElement;if(ae&&h.contains(ae)&&ae.tagName==='INPUT'&&ae.value)return;
+ h.innerHTML='';h.append(whoPicker(tkNewWho,()=>drawNewWho()))}
+function taskText(k){const l=['📌 '+k.title];if((k.who||[]).length)l.push('👤 '+t('tkWho')+': '+k.who.join(whoSep()));
+ if(k.due)l.push('📅 '+t('tkDue')+': '+fDate(k.due)+' ('+k.due+')');l.push('🔖 '+t('tkStatus')+': '+sName(k.status)+(k.status==='deliv'&&k.closed?' — '+fDate(k.closed):''));
+ if(k.notes&&k.notes.trim())l.push('📝 '+t('tkNotes')+': '+k.notes.trim());return l.join('\n')}
+function whoStats(){const td=today(),m=new Map();
+ knownPeople().forEach(n=>m.set(n,{n,tot:0,cl:0,done:0,open:0,over:0,ontime:0}));
+ V.tasks.forEach(k=>{const ws=(k.who||[]).filter(Boolean);(ws.length?ws:['']).forEach(n=>{let r=m.get(n);if(!r)m.set(n,r={n,tot:0,cl:0,done:0,open:0,over:0,ontime:0});
+  r.tot++;if(k.status==='deliv'){r.cl++;if(!k.due||ymd(k.closed)<=k.due)r.ontime++}else{r.open++;if(k.status==='done')r.done++;if(k.due&&k.due<td)r.over++}})});
+ const u=m.get('');if(u&&!u.tot)m.delete('');
+ return[...m.values()].map(r=>Object.assign(r,{p:r.tot?Math.round(r.cl*100/r.tot):0})).sort((a,b)=>(a.n==='')-(b.n==='')||(b.tot>0)-(a.tot>0)||b.p-a.p||b.tot-a.tot||a.n.localeCompare(b.n,L))}
+const pColor=p=>p>=75?'var(--ok)':p>=40?'#d97706':'var(--bad)';
+function statLine(r){const x=[t('tkStOpen',{n:r.open})];if(r.done)x.push(t('tkStDone',{n:r.done}));if(r.over)x.push('⚠️ '+t('tkStOver',{n:r.over}));if(r.cl)x.push(t('tkStOnTime',{n:r.ontime,c:r.cl}));return x.join(' · ')}
+function renderStats(){const w=$('tkStats');if(!w)return;w.innerHTML='';
+ const rows=whoStats(),tot=V.tasks.length,cl=V.tasks.filter(k=>k.status==='deliv').length;
+ if(tot)w.append(mk('div','tot',t('tkStTot',{n:tot,c:cl,p:Math.round(cl*100/tot)})));
+ if(!rows.some(r=>r.n)){w.append(mk('div','note',t('tkStEmpty')));$('tkStCopy').hidden=true;return}
+ $('tkStCopy').hidden=false;
+ rows.forEach(r=>{const b=mk('div','prow'+(tkWho===r.n?' on':''));b.tabIndex=0;b.setAttribute('role','button');
+  const ph=mk('div','ph'),nm=mk('b',null,r.n||t('tkWhoNone'));nm.dir='auto';ph.append(nm);
+  if(r.tot){const pc=mk('span','pc',r.p+'%');pc.style.color=pColor(r.p);ph.append(pc)}
+  if(r.n){const rn=mk('button','ren');rn.type='button';rn.innerHTML=svg(ICON.edit);rn.title=t('tkRename');rn.setAttribute('aria-label',t('tkRename')+' '+r.n);rn.onclick=e=>{e.stopPropagation();renamePerson(r.n)};ph.append(rn)}
+  b.append(ph);
+  if(r.tot){const bar=mk('div','pbar'),fi=mk('i');fi.style.width=r.p+'%';fi.style.setProperty('--pc',pColor(r.p));bar.append(fi);b.append(bar,mk('div','small',t('tkStRow',{c:r.cl,n:r.tot})+' · '+statLine(r)))}
+  else b.append(mk('div','small',t('tkStZero')));
+  const go=()=>{tkWho=tkWho===r.n?null:r.n;renderTasks();if(tkWho!==null)$('tkWhoF').scrollIntoView({behavior:'smooth',block:'center'})};
+  b.onclick=go;b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}};w.append(b)});
+ w.append(mk('div','note',t('tkStHint')))}
+function statsText(){const rows=whoStats().filter(r=>r.tot),tot=V.tasks.length,cl=V.tasks.filter(k=>k.status==='deliv').length;
+ const l=['📊 '+t('tkStRep')+' — '+fDate(today()),t('tkStTot',{n:tot,c:cl,p:tot?Math.round(cl*100/tot):0}),''];
+ rows.forEach(r=>l.push('👤 '+(r.n||t('tkWhoNone'))+': '+r.p+'% — '+t('tkStRow',{c:r.cl,n:r.tot})+' · '+statLine(r)));return l.join('\n')}
+function renamePerson(o){const a=prompt(t('tkRenameQ',{n:o}),o);if(a==null)return;const v=cleanName(a);if(v===o)return;
+ const sw=arr=>[...new Set((arr||[]).map(x=>x===o?v:x).filter(Boolean))];
+ V.tasks.forEach(k=>{if(k.who&&k.who.includes(o))k.who=sw(k.who)});V.people=sw(V.people);tkNewWho=sw(tkNewWho);
+ if(tkWho===o)tkWho=v||null;tasksChanged()}
+$('tkStCopy').onclick=()=>copyText(statsText());
+$('tkWhoF').onchange=()=>{const v=$('tkWhoF').value;tkWho=v==='*'?null:v==='_'?'':v.slice(1);renderTasks()};
+$('tkCopyAll').onclick=()=>{const l=tkFiltered();if(!l.length)return toast(t('tkEmpty'));copyText(l.map(taskText).join('\n\n— — —\n\n'))};
 function setStatus(k,s){
  if(k.status==='deliv'){toast(t('tkLocked'));return}if(k.status===s)return;
  if(s==='deliv'&&!confirm(t('tkConfirmDeliv')))return;
@@ -1531,33 +1614,65 @@ function dueInfo(k){if(k.status==='deliv')return{txt:t('tkClosedOn',{d:fDate(k.c
  const n=dDiff(today(),k.due);if(!k.due)return{txt:'',over:false};
  return n<0?{txt:t('dOver',{n:-n}),over:true}:n===0?{txt:t('dToday'),over:true}:n===1?{txt:t('dTom'),over:false}:{txt:t('dLeft',{n}),over:false}}
 function taskEl(k){
+ k.who=k.who||[];
  const S=STAT[k.status],closed=k.status==='deliv',d=mk('div','task'+(closed?' closed':''));d.style.setProperty('--sc',S[2]);
- const h=mk('button','thead'),tt=mk('div','tt'),ti=mk('b',null,k.title);ti.dir='auto';tt.append(ti);
+ const open=tkOpen.has(k.id),h=mk('div','thead'),tt=mk('div','tt'),ti=mk('b',null,k.title);ti.dir='auto';tt.append(ti);
+ h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded',open);
+ if(k.who.length){const w=mk('span','twho','👤 '+k.who.join(whoSep()));w.dir='auto';tt.append(w)}
  const di=dueInfo(k);const du=mk('span','due'+(di.over?' over':''),(k.due&&!closed?fDate(k.due)+' · ':'')+di.txt);tt.append(du);
  const idle=Math.floor((Date.now()-k.updated)/864e5);if(!closed&&idle>=2)tt.append(mk('span','due over',t('stale',{n:idle})));
- h.append(tt,mk('span','spill',sName(k.status)));h.onclick=()=>{tkOpen.has(k.id)?tkOpen.delete(k.id):tkOpen.add(k.id);renderTasks()};d.append(h);
- if(!tkOpen.has(k.id))return d;
+ if(!open&&k.notes&&k.notes.trim()){const nn=mk('span','tnote','📝 '+k.notes.trim().split('\n')[0]);nn.dir='auto';tt.append(nn)}
+ const side=mk('div','tside'),acts=mk('div','tacts');
+ const cp=mk('button');cp.type='button';cp.innerHTML=svg(ICON.copy);cp.title=t('tkCopy');cp.setAttribute('aria-label',t('tkCopy'));cp.onclick=e=>{e.stopPropagation();copyText(taskText(k))};
+ const ed=mk('button');ed.type='button';ed.innerHTML=svg(ICON.edit);ed.title=t('tkEdit');ed.setAttribute('aria-label',t('tkEdit'));ed.onclick=e=>{e.stopPropagation();tkOpen.add(k.id);tkFocus=k.id;renderTasks()};
+ acts.append(cp,ed);side.append(mk('span','spill',sName(k.status)),acts);
+ h.append(tt,side);
+ const tog=()=>{tkOpen.has(k.id)?tkOpen.delete(k.id):tkOpen.add(k.id);renderTasks()};
+ h.onclick=tog;h.onkeydown=e=>{if(e.target===h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog()}};d.append(h);
+ if(!open)return d;
  const b=mk('div','tbody');
- if(!closed){const g=mk('div','sgrid');SKEYS.forEach(s=>{const x=mk('button','sbtn'+(s===k.status?' on':''),sName(s));x.style.setProperty('--sc',STAT[s][2]);x.onclick=()=>setStatus(k,s);g.append(x)});b.append(g);
+ // status: drop-down list
+ if(!closed){const sl=mk('select','ssel');sl.setAttribute('aria-label',t('tkStatus'));SKEYS.forEach(s=>sl.add(new Option('● '+sName(s),s)));sl.value=k.status;
+  sl.onchange=()=>{const v=sl.value;setStatus(k,v);if(k.status!==v)sl.value=k.status};
+  const sf=mk('label','field');sf.append(mk('span',null,t('tkStatus')),sl);b.append(sf)}
+ // editable text
+ const tl=mk('label','field'),tin=mk('input');tin.type='text';tin.dir='auto';tin.value=k.title;
+ tin.onchange=()=>{const v=tin.value.trim();if(!v){tin.value=k.title;return}if(v===k.title)return;k.hist.push({s:k.status,at:Date.now(),n:t('tkEdited',{x:v})});k.title=v;tasksChanged()};
+ tin.onkeydown=e=>{if(e.key==='Enter')tin.blur()};tl.append(mk('span',null,t('tkTitleF')),tin);b.append(tl);
+ if(tkFocus===k.id){tkFocus=null;setTimeout(()=>{tin.focus();try{tin.setSelectionRange(tin.value.length,tin.value.length)}catch(e){}},0)}
+ if(!closed){
+  const wf=mk('div','field');wf.append(mk('span',null,t('tkWho')),whoPicker(k.who.slice(),sel=>{const before=k.who.join(whoSep());k.who=sel.slice();const after=k.who.join(whoSep());
+   if(before!==after)k.hist.push({s:k.status,at:Date.now(),n:t('tkWho')+': '+(after||t('tkWhoNone'))});tasksChanged()}));b.append(wf);
   const fl=mk('label','field'),fs=mk('span',null,t('tkDue')),di2=mk('input');di2.type='date';di2.value=k.due||'';di2.onchange=()=>{k.due=di2.value;k.updated=Date.now();k.hist.push({s:k.status,at:Date.now(),n:t('tkDue')+': '+(di2.value?fDate(di2.value):'—')});tasksChanged()};fl.append(fs,di2);b.append(fl);
-  const nl=mk('label','field'),ns=mk('span',null,t('tkNotes')),na=mk('textarea','short');na.dir='auto';na.value=k.notes;na.oninput=()=>{k.notes=na.value;save()};nl.append(ns,na);b.append(nl);
- }else{if(k.notes){const p=mk('div','note',k.notes);p.dir='auto';p.style.whiteSpace='pre-wrap';b.append(p)}b.append(mk('div','note',t('tkLocked')))}
+ }
+ const nl=mk('label','field'),ns=mk('span',null,t('tkNotes')),na=mk('textarea','short');na.dir='auto';na.value=k.notes;na.oninput=()=>{k.notes=na.value;save()};nl.append(ns,na);b.append(nl);
+ if(closed)b.append(mk('div','note',t('tkLocked')));
  const ul=mk('ul','hist');k.hist.slice().reverse().forEach(e=>{const li=mk('li');li.style.setProperty('--sc',STAT[e.s][2]);const tx=mk('div',null,e.n?e.n:sName(e.s));tx.dir='auto';li.append(mk('i'),mk('span',null,fDate(e.at)+' '+new Date(e.at).toLocaleTimeString(L==='ar'?'ar-EG':'en-GB',{hour:'2-digit',minute:'2-digit'})),tx);ul.append(li)});
  if(!closed){const r=mk('div','row'),ip=mk('input');ip.type='text';ip.dir='auto';ip.placeholder=t('tkUpdPh');const ub=mk('button',null,t('tkUpd'));ub.onclick=()=>{const v=ip.value.trim();if(!v)return;k.hist.push({s:k.status,at:Date.now(),n:v});k.updated=Date.now();tasksChanged()};ip.onkeydown=e=>{if(e.key==='Enter')ub.click()};r.append(ip,ub);b.append(r)}
  b.append(ul);
  const ar=mk('div','row');
+ const cb=mk('button');cb.innerHTML=svg(ICON.copy);cb.append(t('tkCopy'));cb.onclick=()=>copyText(taskText(k));ar.append(cb);
  if(!closed){const ic=mk('button');ic.innerHTML=svg(ICON.cal);ic.append(t('tkIcs'));ic.onclick=()=>download('task-'+k.id+'.ics',icsFor([k]),'text/calendar');ar.append(ic)}
  const dl=mk('button','danger',t('del'));dl.onclick=()=>{if(confirm(t('tkDelQ'))){V.tasks=V.tasks.filter(x=>x!==k);tasksChanged()}};ar.append(dl);b.append(ar);
  d.append(b);return d;
 }
-function renderTasks(){
- qa('#tkFilter button').forEach(b=>b.classList.toggle('on',b.dataset.v===tkView));
- const td=today(),open=V.tasks.filter(k=>k.status!=='deliv');
- const cw=$('tkCounts');cw.innerHTML='';
- if(tkView!=='closed')SKEYS.filter(s=>s!=='deliv').forEach(s=>{const n=open.filter(k=>k.status===s).length;const b=mk('button','chip cnt'+(tkSt===s?' on':''),sName(s)+' '+n);b.style.setProperty('--sc',STAT[s][2]);b.onclick=()=>{tkSt=tkSt===s?null:s;renderTasks()};cw.append(b)});
- let list=tkView==='open'?open:tkView==='closed'?V.tasks.filter(k=>k.status==='deliv'):V.tasks.slice();
+function tkFiltered(){
+ const byWho=k=>tkWho===null||(tkWho===''?!(k.who||[]).length:(k.who||[]).includes(tkWho));
+ const base=V.tasks.filter(byWho),open=base.filter(k=>k.status!=='deliv');
+ let list=tkView==='open'?open:tkView==='closed'?base.filter(k=>k.status==='deliv'):base.slice();
  if(tkSt&&tkView!=='closed')list=list.filter(k=>k.status===tkSt);
  list.sort((a,b)=>{if((a.status==='deliv')!==(b.status==='deliv'))return a.status==='deliv'?1:-1;if(a.status==='deliv')return b.closed-a.closed;return(a.due||'9999').localeCompare(b.due||'9999')});
+ return list}
+function renderTasks(){
+ qa('#tkFilter button').forEach(b=>b.classList.toggle('on',b.dataset.v===tkView));
+ const ppl=knownPeople();if(tkWho&&!ppl.includes(tkWho))tkWho=null;
+ const wf=$('tkWhoF');wf.innerHTML='';wf.add(new Option(t('tkWhoAll'),'*'));ppl.forEach(n=>wf.add(new Option('👤 '+n,'=' +n)));
+ if(V.tasks.some(k=>!(k.who||[]).length))wf.add(new Option(t('tkWhoNone'),'_'));wf.value=tkWho===null?'*':tkWho===''?'_':'='+tkWho;if(!wf.value){tkWho=null;wf.value='*'}
+ const td=today(),open=V.tasks.filter(k=>k.status!=='deliv'&&(tkWho===null||(tkWho===''?!(k.who||[]).length:(k.who||[]).includes(tkWho))));
+ const cw=$('tkCounts');cw.innerHTML='';
+ if(tkView!=='closed')SKEYS.filter(s=>s!=='deliv').forEach(s=>{const n=open.filter(k=>k.status===s).length;const b=mk('button','chip cnt'+(tkSt===s?' on':''),sName(s)+' '+n);b.style.setProperty('--sc',STAT[s][2]);b.onclick=()=>{tkSt=tkSt===s?null:s;renderTasks()};cw.append(b)});
+ const list=tkFiltered();
+ renderStats();drawNewWho();
  const w=$('tkList');w.innerHTML='';if(!list.length)w.append(mk('div','empty',t('tkEmpty')));list.forEach(k=>w.append(taskEl(k)));
  const st=taskStats(V.tasks.map(sumItem)),bn=$('tkBanner');const lines=digestLines(st);
  bn.hidden=!(st.over||st.dueToday||st.stale);bn.innerHTML='';if(!bn.hidden){bn.append(mk('b',null,t('dgTitle')),mk('div',null,lines.join('\n')))}
@@ -1608,7 +1723,7 @@ function icsFor(list){
  L0.push('BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Meeting Assistant//Tasks//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH');
  list.filter(k=>k.status!=='deliv'&&k.due).forEach(k=>{const d=k.due.replace(/-/g,''),e=addDays(k.due,1).replace(/-/g,'');
   const al=(trg,msg)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(msg),'TRIGGER:'+trg,'END:VALARM'];
-  L0.push('BEGIN:VEVENT','UID:'+k.id+'@meeting-assistant','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+icsEsc('📌 '+k.title),'DESCRIPTION:'+icsEsc(sName(k.status)+(k.notes?'\n'+k.notes:'')),'STATUS:CONFIRMED',
+  L0.push('BEGIN:VEVENT','UID:'+k.id+'@meeting-assistant','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+icsEsc('📌 '+k.title),'DESCRIPTION:'+icsEsc(sName(k.status)+((k.who||[]).length?'\n'+t('tkWho')+': '+k.who.join(whoSep()):'')+(k.notes?'\n'+k.notes:'')),'STATUS:CONFIRMED',
    ...al('-PT'+(24-h)+'H',t('dTom')+': '+k.title),...al('PT'+h+'H',t('dToday')+': '+k.title),...al('P1DT'+h+'H',t('dOver',{n:1})+': '+k.title),...al('P3DT'+h+'H',t('dOver',{n:3})+': '+k.title),'END:VEVENT')});
  L0.push('END:VCALENDAR');return L0.map(icsFold).join('\r\n')+'\r\n';
 }
